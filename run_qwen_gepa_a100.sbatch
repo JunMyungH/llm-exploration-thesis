@@ -32,11 +32,60 @@ PORT=$((18000 + SLURM_JOB_ID % 10000))
 
 AGENT_TEMPERATURE="${1:-0.0}"
 
+JUDGING_MODE="${2:-legacy}"
+
+PROFILE="${3:-pilot}"
+
 TEMPERATURE_TAG="${AGENT_TEMPERATURE//./}"
 
 export VLLM_MAX_MODEL_LEN=8192
 
-OUTPUT_DIR="results/gepa/twenty_questions/temp_${TEMPERATURE_TAG}/test_${SLURM_JOB_ID}"
+case "$PROFILE" in
+
+    smoke)
+        TRAIN_SIZE=3
+        VAL_SIZE=2
+        MAX_METRIC_CALLS=16
+        ;;
+
+    pilot)
+        TRAIN_SIZE=12
+        VAL_SIZE=6
+        MAX_METRIC_CALLS=120
+        ;;
+
+    *)
+        echo "Unsupported profile: $PROFILE"
+        exit 1
+        ;;
+
+esac
+
+JUDGE_ARGS=()
+
+case "$JUDGING_MODE" in
+
+    legacy)
+
+        OUTPUT_DIR="results/gepa/twenty_questions/temp_${TEMPERATURE_TAG}/test_${SLURM_JOB_ID}"
+        ;;
+
+    strict)
+
+        JUDGE_ARGS=(
+            --use-judge
+            --judging-mode strict
+        )
+
+        OUTPUT_DIR="results/gepa/twenty_questions/strict_v1/temp_${TEMPERATURE_TAG}/${PROFILE}/test_${SLURM_JOB_ID}"
+        ;;
+
+    *)
+        echo "Unsupported judging mode: $JUDGING_MODE"
+        exit 1
+        ;;
+
+esac
 
 echo "===================================="
 echo "DSPy GEPA Optimization"
@@ -118,17 +167,20 @@ export REFLECTION_API_KEY="EMPTY"
 
 echo "Starting GEPA optimization..."
 echo "Agent temperature: $AGENT_TEMPERATURE"
+echo "Judging mode: $JUDGING_MODE"
+echo "Profile: $PROFILE"
 echo "Output directory: $OUTPUT_DIR"
 
 "$RESEARCH_PYTHON" -m llm_exploration.gepa \
     --game twenty_questions \
     --prompt-mode paprika \
-    --train-size 12 \
-    --val-size 6 \
+    --train-size "$TRAIN_SIZE" \
+    --val-size "$VAL_SIZE" \
     --max-turns 20 \
-    --max-metric-calls 120 \
+    --max-metric-calls "$MAX_METRIC_CALLS" \
     --agent-temperature "$AGENT_TEMPERATURE" \
     --seed 42 \
-    --output-dir "$OUTPUT_DIR"
+    --output-dir "$OUTPUT_DIR" \
+    "${JUDGE_ARGS[@]}"
 
 echo "GEPA optimization finished."

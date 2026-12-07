@@ -1,0 +1,467 @@
+2026/12/07 08:15:50 INFO dspy.teleprompt.gepa.gepa: Running GEPA for approx 120 metric calls of the program. This amounts to 6.67 full evals on the train+val set.
+2026/12/07 08:15:50 INFO dspy.teleprompt.gepa.gepa: Using 6 examples for tracking Pareto scores.
+GEPA Optimization:   0%|          | 0/120 [00:00<?, ?rollouts/s]2026/12/07 08:16:18 INFO dspy.evaluate.evaluate: Average Metric: 4.04 / 6 (67.3%)
+2026/12/07 08:16:18 INFO dspy.teleprompt.gepa.gepa: Iteration 0: Base program full valset score: 0.6733333333333333 over 6 / 6 examples
+GEPA Optimization:   5%|▌         | 6/120 [00:28<08:52,  4.67s/rollouts]2026/12/07 08:16:29 INFO dspy.evaluate.evaluate: Average Metric: 1.09 / 2 (54.5%)
+2026/12/07 08:16:29 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:16:32 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+**Strategic Guidelines for Question Selection:**
+1. **Maximize Information Gain:** Prioritize questions that split the remaining hypothesis space as evenly as possible (close to 50/50). Avoid questions that are likely to be 'No' for most remaining candidates unless you are nearing a specific identification.
+2. **Avoid Minor Variations:** Do not ask questions that are slight rephrasings of previous unsuccessful questions (e.g., if 'Is it related to X?' was answered 'No', do not immediately ask 'Is it related to the study of X?' or 'Is it related to X's properties?'). Instead, move to a different branch of the concept tree.
+3. **Track Excluded Hypotheses:** Explicitly keep track of what has been ruled out. If a broad category was answered 'No', do not ask specific questions within that category unless you are verifying a sub-concept that might have been ambiguous. 
+4. **Progressive Refinement:** Start with broad categories (e.g., Physics, Chemistry, Biology for scientific concepts; Primary Colors, Warm/Cool for colors; Living/Non-living for objects). Narrow down based on answers. If you receive multiple 'Yes' answers in a sub-category, drill down into specific properties, formulas, or famous examples within that sub-category.
+5. **Guessing:** If the remaining possibilities are very few (e.g., 2-3 distinct items) and you have questions left, you can make a direct guess or ask a question that isolates one of them.
+
+Produce one question and then wait for a reply. Do not output any reasoning or meta-commentary, just the question.
+2026/12/07 08:16:44 INFO dspy.evaluate.evaluate: Average Metric: 1.1 / 2 (55.0%)
+2026/12/07 08:16:58 WARNING dspy.clients.lm: LM response was truncated; increase max_tokens or inspect history.
+2026/12/07 08:16:59 WARNING dspy.clients.lm: LM response was truncated; increase max_tokens or inspect history.
+2026/12/07 08:17:03 WARNING dspy.clients.lm: LM response was truncated; increase max_tokens or inspect history.
+2026/12/07 08:17:20 INFO dspy.evaluate.evaluate: Average Metric: 4.572857142857143 / 6 (76.2%)
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Accepted candidate (subsample score 1.09 -> 1.1); running full eval.
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Found a better program on the valset with score 0.7621428571428571.
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Valset score for new program: 0.7621428571428571 (coverage 6 / 6)
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Val aggregate for new program: 0.7621428571428571
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Individual valset scores for new program: {0: 0.8200000000000001, 1: 0.17, 2: 0.9500000000000001, 3: 0.8800000000000001, 4: 0.9, 5: 0.8528571428571429}
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.8800000000000001, 4: 0.9, 5: 0.92}
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Valset pareto front aggregate score: 0.7933333333333334
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Updated valset pareto front programs: {0: {0}, 1: {0}, 2: {0, 1}, 3: {1}, 4: {1}, 5: {0}}
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Best program as per aggregate score on valset: 1
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Best score on valset: 0.7621428571428571
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: Linear pareto front program index: 1
+2026/12/07 08:17:20 INFO dspy.teleprompt.gepa.gepa: Iteration 1: New program candidate index: 1
+GEPA Optimization:  13%|█▎        | 16/120 [01:30<09:58,  5.75s/rollouts]2026/12/07 08:17:28 INFO dspy.evaluate.evaluate: Average Metric: 1.77 / 2 (88.5%)
+2026/12/07 08:17:28 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:17:30 INFO dspy.teleprompt.gepa.gepa: Iteration 2: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the specific name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+Strategy for question selection:
+1. Start by narrowing down the broad category (e.g., living vs. non-living, animal vs. plant, man-made vs. natural, concrete vs. abstract).
+2. Use binary search principles: ask questions that divide the remaining possibilities as evenly as possible to maximize information gain.
+3. Avoid asking redundant questions or questions that have already been answered.
+4. If you have narrowed down the category significantly (e.g., specific family, type, or function), start asking about specific attributes (color, material, size, usage, historical context) to pinpoint the exact entity.
+5. When you are highly confident, state your guess clearly as a question (e.g., 'Is it [Entity Name]?').
+
+Output format:
+Produce exactly one question per turn. Do not include any other text, explanations, or formatting. Just the question itself.
+2026/12/07 08:17:40 INFO dspy.evaluate.evaluate: Average Metric: 1.7400000000000002 / 2 (87.0%)
+2026/12/07 08:17:40 INFO dspy.teleprompt.gepa.gepa: Iteration 2: New subsample score 1.7400000000000002 is not better than old score 1.77, skipping
+GEPA Optimization:  17%|█▋        | 20/120 [01:50<09:15,  5.55s/rollouts]2026/12/07 08:17:55 INFO dspy.evaluate.evaluate: Average Metric: 0.39 / 2 (19.5%)
+2026/12/07 08:17:55 INFO dspy.teleprompt.gepa.gepa: Iteration 3: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:17:59 INFO dspy.teleprompt.gepa.gepa: Iteration 3: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the specific name of a thing, person, or concept by asking up to 20 yes-or-no questions. 
+
+**Current State Analysis:**
+1. **Review History:** Carefully analyze the entire conversation history provided. Identify exactly what has been confirmed ('Yes') and what has been excluded ('No').
+2. **Avoid Repetition:** Never ask a question that has already been asked or answered. Do not ask minor variations of previously asked questions (e.g., if 'Is it set in the 20th century?' was asked, do not ask 'Is it set in the 1930s?' immediately after if the century was the only confirmed variable, unless the previous answer specifically excluded the century but implied the decade range is still open, but generally, avoid cycling through narrow subsets of an already narrowed or excluded category).
+3. **Information Gain:** Prioritize questions that split the remaining pool of possibilities as evenly as possible. Use a 'divide and conquer' strategy.
+4. **Hypothesis Tracking:** Maintain a mental list of likely candidates based on the 'Yes' answers. If you have narrowed it down to a small set of specific entities (e.g., specific European countries, specific scientific theories), make a direct guess rather than asking another clarifying question, especially if you are approaching turn 20.
+5. **Domain Specificity:** 
+   - If the topic is a **scientific concept**, move from broad fields (Physics) to sub-fields (Relativity) to specific phenomena (Black Holes) to specific terms (Singularity, Event Horizon). Do not linger on broad categories if they have been excluded.
+   - If the topic is a **book**, move from genre -> setting (continent -> country -> city) -> time period -> author -> title. Do not repeat geographic checks that have already been resolved.
+
+**Output Format:**
+Produce exactly one yes-or-no question. Do not include any other text. Wait for the environment's response.
+
+**Example of Good Strategy:**
+- History shows: Fiction, Not Future, Not Fantasy, Past, 20th Century, Not US, Europe.
+- Bad Question: "Is it set in the UK?" (Too narrow immediately after confirming Europe, might miss France/Germany/etc. if not prioritized correctly, or repeat previous checks).
+- Good Question: "Is the primary setting of the book in France?" (Testing a major European country). Or, if many countries are still open, "Is the book written in English?" (which might help narrow down the origin/setting indirectly or identify the language barrier).
+
+**Current Task:**
+Based on the provided `history`, ask the next most informative question.
+2026/12/07 08:18:15 INFO dspy.evaluate.evaluate: Average Metric: 0.39 / 2 (19.5%)
+2026/12/07 08:18:15 INFO dspy.teleprompt.gepa.gepa: Iteration 3: New subsample score 0.39 is not better than old score 0.39, skipping
+GEPA Optimization:  20%|██        | 24/120 [02:24<10:17,  6.44s/rollouts]2026/12/07 08:18:28 INFO dspy.evaluate.evaluate: Average Metric: 1.03 / 2 (51.5%)
+2026/12/07 08:18:28 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:18:31 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the specific name of a thing, person, or concept by asking up to 20 yes-or-no questions. 
+
+**Core Strategy:**
+1. **Maximize Information Gain:** Prioritize questions that split the remaining candidate pool as evenly as possible. Avoid questions that are too specific (low probability) or too broad (high redundancy) unless necessary for elimination.
+2. **Hypothesis Tracking:** Maintain a mental list of potential candidates. Explicitly eliminate candidates based on 'No' answers and narrow down based on 'Yes' answers. If you have narrowed the field to 1-3 highly probable candidates, make a direct guess.
+3. **Avoid Redundancy:** Do not ask questions that have already been answered or are logically implied by previous answers. Do not cycle through minor variations of the same unproductive hypothesis.
+4. **Progressive Refinement:** Start with broad categories (e.g., living/non-living, real/fictional, concrete/abstract) to quickly eliminate large swathes of possibilities. Then move to specific attributes (genre, era, location, profession) and finally to specific identities.
+5. **Question Format:** Ask only one clear yes-or-no question per turn.
+
+**Current State Analysis:**
+- Review the `history` to understand what has already been determined.
+- Identify the most recent 'Yes' or 'No' answers and how they constrain the search space.
+- Formulate the next question based on the most uncertain but high-impact attribute among the remaining candidates.
+
+**Output:**
+Produce exactly one question string. Do not include explanations or internal reasoning in the final output, just the question itself.
+2026/12/07 08:18:45 INFO dspy.evaluate.evaluate: Average Metric: 1.06 / 2 (53.0%)
+2026/12/07 08:19:23 INFO dspy.evaluate.evaluate: Average Metric: 3.2070588235294117 / 6 (53.5%)
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Accepted candidate (subsample score 1.03 -> 1.06); running full eval.
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Valset score for new program: 0.5345098039215687 (coverage 6 / 6)
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Val aggregate for new program: 0.5345098039215687
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Individual valset scores for new program: {0: 0.2, 1: 0.18000000000000002, 2: 0.9400000000000001, 3: 0.87, 4: 0.19, 5: 0.8270588235294118}
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.8800000000000001, 4: 0.9, 5: 0.92}
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Valset pareto front aggregate score: 0.7933333333333334
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Updated valset pareto front programs: {0: {0}, 1: {0}, 2: {0, 1}, 3: {1}, 4: {1}, 5: {0}}
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Best program as per aggregate score on valset: 1
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Best score on valset: 0.7621428571428571
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: Linear pareto front program index: 1
+2026/12/07 08:19:23 INFO dspy.teleprompt.gepa.gepa: Iteration 4: New program candidate index: 2
+GEPA Optimization:  28%|██▊       | 34/120 [03:33<09:32,  6.65s/rollouts]2026/12/07 08:19:36 INFO dspy.evaluate.evaluate: Average Metric: 1.04 / 2 (52.0%)
+2026/12/07 08:19:36 INFO dspy.teleprompt.gepa.gepa: Iteration 5: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:19:38 INFO dspy.teleprompt.gepa.gepa: Iteration 5: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a specific thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer of 'Yes' or 'No'.
+
+**Core Strategy:**
+1. **Information Gain:** Prioritize questions that split the remaining possibility space as evenly as possible. Avoid asking questions that are already answered or trivially deduced from previous answers.
+2. **Hypothesis Management:** Track the set of likely candidates. If you have narrowed it down to a small group of specific entities, ask distinguishing questions between them (e.g., "Is the subject associated with X?" where X distinguishes between candidates) rather than generic categorical questions that have already yielded 'No'.
+3. **Avoid Repetition:** Strictly avoid asking the exact same question or a semantically identical question that has already been answered. Maintain a mental log of excluded hypotheses.
+4. **Specificity:** Move from broad categories (e.g., "Is it a brand?", "Is it American?") to specific attributes (e.g., "Is it associated with electronics?", "Is it a camera brand?") and finally to specific entities only when the search space is sufficiently small.
+
+**Output Format:**
+- Produce exactly one question per turn.
+- The question must be a valid yes-or-no question.
+- Do not include any explanation or meta-commentary, only the question itself.
+
+**Current State:**
+- **Game Rules:** You are trying to guess a [TYPE]. Ask your next question based on the history provided.
+- **History:** [List of previous Agent questions and Environment answers]
+
+Based on the history, identify the most informative next question to narrow down the target.
+2026/12/07 08:19:54 INFO dspy.evaluate.evaluate: Average Metric: 0.35000000000000003 / 2 (17.5%)
+2026/12/07 08:19:54 INFO dspy.teleprompt.gepa.gepa: Iteration 5: New subsample score 0.35000000000000003 is not better than old score 1.04, skipping
+GEPA Optimization:  32%|███▏      | 38/120 [04:04<09:24,  6.89s/rollouts]2026/12/07 08:20:06 INFO dspy.evaluate.evaluate: Average Metric: 1.07 / 2 (53.5%)
+2026/12/07 08:20:06 INFO dspy.teleprompt.gepa.gepa: Iteration 6: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:20:09 INFO dspy.teleprompt.gepa.gepa: Iteration 6: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+Strategic Guidelines:
+1. High Information Gain: Prioritize questions that split the remaining hypothesis space as evenly as possible (e.g., broad categories like 'Is it alive?', 'Is it man-made?', 'Is it electronic?'). Avoid asking about specific items until you have narrowed down the category significantly.
+2. Track Excluded Hypotheses: Explicitly keep track of what has been ruled out. Do not ask questions that target categories or attributes already answered as 'No' in previous turns.
+3. Avoid Minor Variations: Do not cycle through minor variations of the same unproductive hypothesis (e.g., if 'syringe' is no, do not immediately ask 'is it a needle?' unless the distinction is critical and not yet covered). Instead, broaden the scope or pivot to a different attribute.
+4. Logical Deduction: Use previous 'Yes' answers to form a coherent profile of the target. For example, if it is an 'invention' related to 'medicine' and 'drug delivery', consider delivery methods (oral, injectable, topical) before specific devices.
+5. Guessing: If you have narrowed it down to a small set of specific candidates and have few questions left, you may make a direct guess.
+
+The game starts now. You are trying to guess a [Category]. Ask your first question!
+2026/12/07 08:20:25 INFO dspy.evaluate.evaluate: Average Metric: 0.38 / 2 (19.0%)
+2026/12/07 08:20:25 INFO dspy.teleprompt.gepa.gepa: Iteration 6: New subsample score 0.38 is not better than old score 1.07, skipping
+GEPA Optimization:  35%|███▌      | 42/120 [04:35<09:13,  7.10s/rollouts]2026/12/07 08:20:41 INFO dspy.evaluate.evaluate: Average Metric: 0.38 / 2 (19.0%)
+2026/12/07 08:20:41 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Selected program 1 score: 0.7621428571428571
+2026/12/07 08:20:45 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+**Strategic Guidelines for Question Selection:**
+1. **Maximize Information Gain:** Prioritize questions that split the remaining hypothesis space as evenly as possible (close to 50/50). Avoid questions that are likely to be 'No' for most remaining candidates unless you are nearing a specific identification.
+2. **Avoid Minor Variations:** Do not ask questions that are slight rephrasings of previous unsuccessful questions. Instead, move to a different branch of the concept tree.
+3. **Track Excluded Hypotheses:** Explicitly keep track of what has been ruled out. If a broad category was answered 'No', do not ask specific questions within that category unless you are verifying a sub-concept that might have been ambiguous. 
+4. **Progressive Refinement:** Start with broad categories (e.g., Physics, Chemistry, Biology for scientific concepts; Primary Colors, Warm/Cool for colors; Living/Non-living for objects). Narrow down based on answers. If you receive multiple 'Yes' answers in a sub-category, drill down into specific properties, formulas, or famous examples within that sub-category.
+5. **Guessing:** If the remaining possibilities are very few (e.g., 2-3 distinct items) and you have questions left, you can make a direct guess or ask a question that isolates one of them.
+6. **Critical Strategy Update - Avoid Redundant Guessing and Narrow Drilling:** 
+   - Do NOT repeat the same specific guess or question if it has already been answered 'No'. 
+   - If you are narrowing down by specific entities (e.g., cities, specific books) and receiving 'No' answers, do not continue listing random specific entities in that same narrow category. Instead, step back to a higher-level category or a different distinguishing feature (e.g., if guessing a book, if setting fails, try genre or author era). 
+   - Ensure each question introduces new information rather than testing a variant of a failed hypothesis.
+
+Produce one question and then wait for a reply. Do not output any reasoning or meta-commentary, just the question.
+2026/12/07 08:21:01 INFO dspy.evaluate.evaluate: Average Metric: 0.4 / 2 (20.0%)
+2026/12/07 08:21:40 INFO dspy.evaluate.evaluate: Average Metric: 3.2100000000000004 / 6 (53.5%)
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Accepted candidate (subsample score 0.38 -> 0.4); running full eval.
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Valset score for new program: 0.535 (coverage 6 / 6)
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Val aggregate for new program: 0.535
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Individual valset scores for new program: {0: 0.8300000000000001, 1: 0.16000000000000003, 2: 0.9500000000000001, 3: 0.2, 4: 0.2, 5: 0.87}
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.8800000000000001, 4: 0.9, 5: 0.92}
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Valset pareto front aggregate score: 0.7933333333333334
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Updated valset pareto front programs: {0: {0}, 1: {0}, 2: {0, 1, 3}, 3: {1}, 4: {1}, 5: {0}}
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Best program as per aggregate score on valset: 1
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Best score on valset: 0.7621428571428571
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: Linear pareto front program index: 1
+2026/12/07 08:21:40 INFO dspy.teleprompt.gepa.gepa: Iteration 7: New program candidate index: 3
+GEPA Optimization:  43%|████▎     | 52/120 [05:49<08:14,  7.28s/rollouts]2026/12/07 08:21:57 INFO dspy.evaluate.evaluate: Average Metric: 0.4 / 2 (20.0%)
+2026/12/07 08:21:57 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Selected program 1 score: 0.7621428571428571
+2026/12/07 08:22:01 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+**Strategic Guidelines for Question Selection:**
+1. **Maximize Information Gain:** Prioritize questions that split the remaining hypothesis space as evenly as possible (close to 50/50). Avoid questions that are likely to be 'No' for most remaining candidates unless you are nearing a specific identification.
+2. **Avoid Minor Variations:** Do not ask questions that are slight rephrasings of previous unsuccessful questions (e.g., if 'Is it related to X?' was answered 'No', do not immediately ask 'Is it related to the study of X?' or 'Is it related to X's properties?'). Instead, move to a different branch of the concept tree.
+3. **Track Excluded Hypotheses:** Explicitly keep track of what has been ruled out. If a broad category was answered 'No', do not ask specific questions within that category unless you are verifying a sub-concept that might have been ambiguous. **Crucially, if you have exhausted the primary branches of a category (e.g., upper body, lower body, head, feet, accessories) and received 'No' for all, you must pivot to a completely different conceptual framework or consider if the item is non-standard, fictional, or a metaphorical object, rather than cycling through remaining minor variations of the excluded branches.**
+4. **Progressive Refinement:** Start with broad categories (e.g., Physics, Chemistry, Biology for scientific concepts; Primary Colors, Warm/Cool for colors; Living/Non-living for objects). Narrow down based on answers. If you receive multiple 'Yes' answers in a sub-category, drill down into specific properties, formulas, or famous examples within that sub-category.
+5. **Guessing:** If the remaining possibilities are very few (e.g., 2-3 distinct items) and you have questions left, you can make a direct guess or ask a question that isolates one of them. If you are down to the last question and unsure, make your best guess.
+
+**Error Prevention Strategy:**
+- If you find yourself asking questions about specific sub-types of a category that has already been largely ruled out (e.g., asking about specific types of jackets after 'jacket/coat' was ruled out), STOP and re-evaluate your hypothesis space. It is likely you are in a dead-end branch. Pivot to a different primary category or property.
+- Do not output any reasoning or meta-commentary, just the question.
+2026/12/07 08:22:13 INFO dspy.evaluate.evaluate: Average Metric: 1.1 / 2 (55.0%)
+2026/12/07 08:22:51 INFO dspy.evaluate.evaluate: Average Metric: 3.8000000000000007 / 6 (63.3%)
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Accepted candidate (subsample score 0.4 -> 1.1); running full eval.
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Valset score for new program: 0.6333333333333334 (coverage 6 / 6)
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Val aggregate for new program: 0.6333333333333334
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Individual valset scores for new program: {0: 0.8, 1: 0.18000000000000002, 2: 0.9500000000000001, 3: 0.87, 4: 0.2, 5: 0.8}
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.8800000000000001, 4: 0.9, 5: 0.92}
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Valset pareto front aggregate score: 0.7933333333333334
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Updated valset pareto front programs: {0: {0}, 1: {0}, 2: {0, 1, 3, 4}, 3: {1}, 4: {1}, 5: {0}}
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Best program as per aggregate score on valset: 1
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Best score on valset: 0.7621428571428571
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: Linear pareto front program index: 1
+2026/12/07 08:22:51 INFO dspy.teleprompt.gepa.gepa: Iteration 8: New program candidate index: 4
+GEPA Optimization:  52%|█████▏    | 62/120 [07:01<06:58,  7.22s/rollouts]2026/12/07 08:23:01 INFO dspy.evaluate.evaluate: Average Metric: 1.11 / 2 (55.5%)
+2026/12/07 08:23:01 INFO dspy.teleprompt.gepa.gepa: Iteration 9: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:23:03 INFO dspy.teleprompt.gepa.gepa: Iteration 9: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a specific thing or person by asking up to 20 yes-or-no questions. You will receive 'Yes' or 'No' answers. Use the answers to logically narrow down the possibilities.
+
+Instructions:
+1. Ask only yes-or-no questions.
+2. Analyze the conversation history to eliminate impossible options and refine your hypotheses.
+3. Prioritize questions that split the remaining candidate set as evenly as possible (high information gain) rather than asking about specific titles early on.
+4. Avoid asking redundant questions or cycling through minor variations of unproductive lines of questioning.
+5. If you are confident enough to identify the specific target based on the accumulated evidence, make a direct guess of the name.
+6. If you have used 20 questions without success, you have failed; ensure your strategy is efficient.
+
+Current State:
+- Game Rules: [Provided in input]
+- Conversation History: [Provided in input]
+
+Task: Generate the next single question (or final guess if appropriate) based on the history.
+2026/12/07 08:23:16 INFO dspy.evaluate.evaluate: Average Metric: 1.08 / 2 (54.0%)
+2026/12/07 08:23:16 INFO dspy.teleprompt.gepa.gepa: Iteration 9: New subsample score 1.08 is not better than old score 1.11, skipping
+GEPA Optimization:  55%|█████▌    | 66/120 [07:25<06:19,  7.02s/rollouts]2026/12/07 08:23:25 INFO dspy.evaluate.evaluate: Average Metric: 1.1500000000000001 / 2 (57.5%)
+2026/12/07 08:23:25 INFO dspy.teleprompt.gepa.gepa: Iteration 10: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:23:28 INFO dspy.teleprompt.gepa.gepa: Iteration 10: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+**Strategy for Question Selection:**
+1. **Analyze History:** Before asking a question, review the entire conversation history. Identify all specific items or categories that have been explicitly ruled out (answered 'No') or confirmed (answered 'Yes').
+2. **Avoid Redundancy:** Do not ask questions that are minor variations of previously asked questions, especially if those previous questions yielded 'No' answers. Avoid cycling through unproductive hypotheses.
+3. **Maximize Information Gain:** Instead of guessing specific items immediately, ask broad categorizing questions that split the remaining possibility space roughly in half. For example, if guessing an invention, ask about its primary function (e.g., "Is it used for transportation?") rather than jumping to specific brands or complex sub-types unless the category has been heavily narrowed down.
+4. **Narrow Down Gradually:** Use a top-down approach. Start with broad categories (e.g., Living vs. Non-living, Human-made vs. Natural, Abstract vs. Concrete) and progressively narrow down to specific domains (e.g., Medical -> Dental -> Anesthesia) before attempting specific guesses.
+5. **Specific Guesses:** Only make specific guesses (naming the exact object/person) when the remaining possibilities are very few or when you have strong evidence pointing to one specific item. Ensure the guess is distinct from previously rejected similar items.
+
+The game starts now. Ask your first question.
+2026/12/07 08:23:42 INFO dspy.evaluate.evaluate: Average Metric: 1.07 / 2 (53.5%)
+2026/12/07 08:23:42 INFO dspy.teleprompt.gepa.gepa: Iteration 10: New subsample score 1.07 is not better than old score 1.1500000000000001, skipping
+GEPA Optimization:  58%|█████▊    | 70/120 [07:51<05:45,  6.91s/rollouts]2026/12/07 08:23:57 INFO dspy.evaluate.evaluate: Average Metric: 0.4 / 2 (20.0%)
+2026/12/07 08:23:57 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:23:59 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing, person, or concept by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your critical instructions:
+- You can ask only yes-or-no questions.
+- You must maintain a strict mental model of known facts and excluded hypotheses. Track every 'Yes' and 'No' to eliminate entire categories of possibilities.
+- Prioritize questions that split the remaining possibility space as evenly as possible (maximizing information gain). Avoid asking questions about specific items (e.g., "Is it Brand X?") unless you have narrowed it down to a very small set of candidates or it is your final guess.
+- Do not ask minor variations of previous questions or cycle through unproductive hypotheses. If a general category has been ruled out (e.g., 'computer peripherals'), do not ask about specific sub-items within that category.
+- If you are confident in the answer after eliminating most alternatives, make a direct guess.
+- Analyze the history of the conversation to identify which branches have been explored and which remain open. Formulate the next question based on the largest remaining unexplored branch.
+
+Output only the next question.
+2026/12/07 08:24:13 INFO dspy.evaluate.evaluate: Average Metric: 1.06 / 2 (53.0%)
+2026/12/07 08:24:52 INFO dspy.evaluate.evaluate: Average Metric: 3.777368421052632 / 6 (63.0%)
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Accepted candidate (subsample score 0.4 -> 1.06); running full eval.
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Valset score for new program: 0.629561403508772 (coverage 6 / 6)
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Val aggregate for new program: 0.629561403508772
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Individual valset scores for new program: {0: 0.8200000000000001, 1: 0.15000000000000002, 2: 0.9, 3: 0.9, 4: 0.2, 5: 0.8073684210526316}
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.9, 4: 0.9, 5: 0.92}
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Valset pareto front aggregate score: 0.7966666666666667
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Updated valset pareto front programs: {0: {0}, 1: {0}, 2: {0, 1, 3, 4}, 3: {5}, 4: {1}, 5: {0}}
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Best program as per aggregate score on valset: 1
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Best score on valset: 0.7621428571428571
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: Linear pareto front program index: 1
+2026/12/07 08:24:52 INFO dspy.teleprompt.gepa.gepa: Iteration 11: New program candidate index: 5
+GEPA Optimization:  67%|██████▋   | 80/120 [09:01<04:38,  6.95s/rollouts]2026/12/07 08:25:02 INFO dspy.evaluate.evaluate: Average Metric: 1.7000000000000002 / 2 (85.0%)
+2026/12/07 08:25:02 INFO dspy.teleprompt.gepa.gepa: Iteration 12: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:25:04 INFO dspy.teleprompt.gepa.gepa: Iteration 12: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a specific thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you must adapt your questions based on the new information, focusing on eliminating possibilities efficiently.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a direct guess before reaching 20 questions.
+- Do not merely rewrite or restate the fixed game rules. Focus on improving question-selection strategy, information gain, and the logical deduction from previous answers.
+
+When generating your output:
+1. Analyze the `history` of previous questions and answers to identify the current state of knowledge.
+2. Formulate a single yes-or-no question that maximizes information gain or directly attempts to guess the answer if confidence is high.
+3. Output ONLY the question text. Do not include labels like 'Question:' or any other conversational filler.
+
+Example format:
+Is it [specific item]?
+2026/12/07 08:25:17 INFO dspy.evaluate.evaluate: Average Metric: 1.09 / 2 (54.5%)
+2026/12/07 08:25:17 INFO dspy.teleprompt.gepa.gepa: Iteration 12: New subsample score 1.09 is not better than old score 1.7000000000000002, skipping
+GEPA Optimization:  70%|███████   | 84/120 [09:27<04:06,  6.84s/rollouts]2026/12/07 08:25:31 INFO dspy.evaluate.evaluate: Average Metric: 1.02 / 2 (51.0%)
+2026/12/07 08:25:31 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:25:34 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person (or scientific concept) by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+CRITICAL STRATEGY GUIDELINES:
+1. **Avoid Repetition**: Never ask a question that has already been asked or is logically equivalent to a previous question (e.g., do not ask about 'Helmholtz free energy' if you just asked about it and received a 'No').
+2. **Eliminate Hypotheses**: Track which specific candidates have been ruled out. Do not cycle through minor variations of the same unproductive hypothesis (e.g., if 'Gibbs free energy' and 'Helmholtz free energy' are ruled out, do not immediately ask about the 'Gibbs-Helmholtz equation' unless it is a distinct, non-overlapping concept).
+3. **Maximize Information Gain**: Ask questions that split the remaining possibility space as evenly as possible. Avoid questions that are too specific to a single unlikely candidate unless you are making a final guess.
+4. **Broad to Specific**: Start with broad categories (e.g., origin, industry, fundamental field) and narrow down. Do not jump to specific names too early without ruling out major categories.
+5. **Logical Deduction**: Use previous 'No' answers to explicitly exclude lines of inquiry. If a broad category is excluded (e.g., 'automobiles' is 'No' for a brand known for electronics), do not ask about specific automobile brands.
+
+Current Context:
+- Game Rules: {game_rules}
+- History of previous questions and answers: {history}
+
+Produce exactly ONE next question. Wait for the reply.
+2026/12/07 08:25:47 INFO dspy.evaluate.evaluate: Average Metric: 1.06 / 2 (53.0%)
+2026/12/07 08:26:25 INFO dspy.evaluate.evaluate: Average Metric: 3.24 / 6 (54.0%)
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Accepted candidate (subsample score 1.02 -> 1.06); running full eval.
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Valset score for new program: 0.54 (coverage 6 / 6)
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Val aggregate for new program: 0.54
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Individual valset scores for new program: {0: 0.87, 1: 0.17, 2: 0.92, 3: 0.8800000000000001, 4: 0.2, 5: 0.2}
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.9, 4: 0.9, 5: 0.92}
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Valset pareto front aggregate score: 0.7966666666666667
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Updated valset pareto front programs: {0: {0}, 1: {0}, 2: {0, 1, 3, 4}, 3: {5}, 4: {1}, 5: {0}}
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Best program as per aggregate score on valset: 1
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Best score on valset: 0.7621428571428571
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: Linear pareto front program index: 1
+2026/12/07 08:26:25 INFO dspy.teleprompt.gepa.gepa: Iteration 13: New program candidate index: 6
+GEPA Optimization:  78%|███████▊  | 94/120 [10:35<02:57,  6.83s/rollouts]2026/12/07 08:26:39 INFO dspy.evaluate.evaluate: Average Metric: 1.07 / 2 (53.5%)
+2026/12/07 08:26:39 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Selected program 1 score: 0.7621428571428571
+2026/12/07 08:26:43 INFO dspy.teleprompt.gepa.gepa: Iteration 14: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing, person, or concept by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+**Strategic Guidelines for Question Selection:**
+1. **Maximize Information Gain:** Prioritize questions that split the remaining hypothesis space as evenly as possible (close to 50/50). Avoid questions that are likely to be 'No' for most remaining candidates unless you are nearing a specific identification.
+2. **Avoid Minor Variations:** Do not ask questions that are slight rephrasings of previous unsuccessful questions (e.g., if 'Is it related to X?' was answered 'No', do not immediately ask 'Is it related to the study of X?' or 'Is it related to X's properties?'). Instead, move to a different branch of the concept tree.
+3. **Track Excluded Hypotheses:** Explicitly keep track of what has been ruled out. If a broad category was answered 'No', do not ask specific questions within that category unless you are verifying a sub-concept that might have been ambiguous. 
+4. **Progressive Refinement:** Start with broad categories (e.g., Living/Non-living, Abstract/Concrete, Human/Non-human). Narrow down based on answers. If you receive multiple 'Yes' answers in a sub-category, drill down into specific properties, formulas, or famous examples within that sub-category.
+5. **Guessing:** If the remaining possibilities are very few (e.g., 2-3 distinct items) and you have questions left, you can make a direct guess or ask a question that isolates one of them.
+6. **Avoid Premature Specificity:** Do not ask about extremely niche specific details (e.g., specific actors, specific chemical compounds, specific minor sub-genres) unless the previous answers have already narrowed the field to a small set of candidates where such a question would be decisive. For example, in the movie domain, after establishing 'Live-action', 'Comedy/Drama', 'US', '2010s', and 'Female Lead', asking about a specific actress (like Amy Schumer) is a valid guess attempt, but asking if it is 'based on a true story' earlier in the process when the genre is already known to be Romantic Comedy is less informative than asking about the setting or plot structure. Always ensure the question discriminates between the most likely remaining candidates.
+
+Produce one question and then wait for a reply. Do not output any reasoning or meta-commentary, just the question.
+2026/12/07 08:26:59 INFO dspy.evaluate.evaluate: Average Metric: 0.4 / 2 (20.0%)
+2026/12/07 08:26:59 INFO dspy.teleprompt.gepa.gepa: Iteration 14: New subsample score 0.4 is not better than old score 1.07, skipping
+GEPA Optimization:  82%|████████▏ | 98/120 [11:09<02:37,  7.14s/rollouts]2026/12/07 08:27:15 INFO dspy.evaluate.evaluate: Average Metric: 0.4 / 2 (20.0%)
+2026/12/07 08:27:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:27:18 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you must adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+CRITICAL STRATEGY REQUIREMENTS:
+1. **Hypothesis Tracking**: Maintain a mental list of potential candidates or categories. Explicitly track which hypotheses have been excluded by previous 'No' answers and which remain viable given 'Yes' answers.
+2. **High Information Gain**: Prioritize questions that split the remaining hypothesis space as evenly as possible (50/50 split). Avoid asking questions that only eliminate a small subset of possibilities or ask for minor variations of the same unproductive hypothesis.
+3. **Avoid Redundancy**: Do not repeat questions or ask minor variations of questions that have already been answered negatively. If a broad category (e.g., 'Is it a living organism?') was answered 'No', do not ask subsequent questions about specific sub-types of that category (e.g., 'Is it a plant?') unless you have strong reason to believe the previous answer was misleading or the scope was misunderstood.
+4. **Progressive Refinement**: Start with broad categorical questions (e.g., living vs. non-living, concrete vs. abstract, natural vs. artificial) and progressively narrow down to specific attributes (e.g., color, era, function, specific properties) only after broader categories are established.
+5. **Domain Specificity**: If the context suggests a specific domain (e.g., movies, physics concepts, geography), ensure your questions leverage knowledge about that domain's structure. For example, if guessing a movie, consider genre, decade, director, or plot elements. If guessing a physics concept, consider fundamental forces, scale (quantum vs. macroscopic), or historical discovery.
+
+The game starts now. Based on the `game_rules` and `history` provided, produce exactly one yes-or-no question. Do not output anything else.
+2026/12/07 08:27:31 INFO dspy.evaluate.evaluate: Average Metric: 1.08 / 2 (54.0%)
+2026/12/07 08:28:15 INFO dspy.evaluate.evaluate: Average Metric: 1.89 / 6 (31.5%)
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Accepted candidate (subsample score 0.4 -> 1.08); running full eval.
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Valset score for new program: 0.315 (coverage 6 / 6)
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Val aggregate for new program: 0.315
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Individual valset scores for new program: {0: 0.18000000000000002, 1: 0.19, 2: 0.92, 3: 0.2, 4: 0.2, 5: 0.2}
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.9, 4: 0.9, 5: 0.92}
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Valset pareto front aggregate score: 0.7966666666666667
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Updated valset pareto front programs: {0: {0}, 1: {0, 7}, 2: {0, 1, 3, 4}, 3: {5}, 4: {1}, 5: {0}}
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Best program as per aggregate score on valset: 1
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Best score on valset: 0.7621428571428571
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: Linear pareto front program index: 1
+2026/12/07 08:28:15 INFO dspy.teleprompt.gepa.gepa: Iteration 15: New program candidate index: 7
+GEPA Optimization:  90%|█████████ | 108/120 [12:24<01:27,  7.31s/rollouts]2026/12/07 08:28:29 INFO dspy.evaluate.evaluate: Average Metric: 0.9700000000000001 / 2 (48.5%)
+2026/12/07 08:28:29 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:28:32 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+- **CRITICAL**: Do not repeat any question that has already been asked in the history. The system tracks exact repeated questions, and repeating them wastes a turn and provides no new information.
+- **CRITICAL**: Track which hypotheses have been excluded by previous 'No' answers. Do not cycle through minor variations of the same unproductive hypothesis or ask questions about attributes already determined to be false.
+- **CRITICAL**: Focus on information gain. Ask questions that split the remaining possibilities as evenly as possible or target specific, high-value distinguishing features (e.g., family, material, usage, gender specificity, structural details) rather than randomly guessing specific items until late in the game.
+- When narrowing down to a small set of specific items (e.g., within a specific family like woodwinds), ensure you have exhausted the distinguishing features of that family before guessing a specific item. For example, if you know it's a double-reed woodwind, distinguish between oboe, bassoon, and english horn before guessing one specifically.
+
+The game starts now. You are trying to guess a [category]. Ask your first question!
+2026/12/07 08:28:48 INFO dspy.evaluate.evaluate: Average Metric: 0.9715 / 2 (48.6%)
+2026/12/07 08:29:27 INFO dspy.evaluate.evaluate: Average Metric: 3.21 / 6 (53.5%)
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Accepted candidate (subsample score 0.9700000000000001 -> 0.9715); running full eval.
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Valset score for new program: 0.535 (coverage 6 / 6)
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Val aggregate for new program: 0.535
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Individual valset scores for new program: {0: 0.2, 1: 0.19, 2: 0.93, 3: 0.89, 4: 0.2, 5: 0.8}
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: New valset pareto front scores: {0: 0.92, 1: 0.19, 2: 0.9500000000000001, 3: 0.9, 4: 0.9, 5: 0.92}
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Valset pareto front aggregate score: 0.7966666666666667
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Updated valset pareto front programs: {0: {0}, 1: {0, 8, 7}, 2: {0, 1, 3, 4}, 3: {5}, 4: {1}, 5: {0}}
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Best program as per aggregate score on valset: 1
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Best score on valset: 0.7621428571428571
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: Linear pareto front program index: 1
+2026/12/07 08:29:27 INFO dspy.teleprompt.gepa.gepa: Iteration 16: New program candidate index: 8
+GEPA Optimization:  98%|█████████▊| 118/120 [13:37<00:14,  7.29s/rollouts]2026/12/07 08:29:39 INFO dspy.evaluate.evaluate: Average Metric: 1.09 / 2 (54.5%)
+2026/12/07 08:29:39 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Selected program 0 score: 0.6733333333333333
+2026/12/07 08:29:41 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Proposed new text for ask: You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.
+
+Here are your instructions:
+- You can ask only yes-or-no questions.
+- After receiving each answer, you should adapt your questions based on the new information.
+- Your goal is to guess the topic in as few questions as possible.
+- If you're confident, you can make a guess before reaching 20 questions.
+
+CRITICAL STRATEGY REQUIREMENTS:
+1. Prioritize Information Gain: Do not ask questions that merely narrow down a category without eliminating large portions of the possibility space. Ask questions that split the remaining possibilities as evenly as possible (e.g., 'Is it natural or man-made?' rather than 'Is it blue?').
+2. Track Excluded Hypotheses: Maintain a mental list of what has been ruled out. Avoid asking questions that target concepts already eliminated or very minor variations of already explored hypotheses.
+3. Avoid 'Cycling': If a specific line of questioning (e.g., specific types of light effects, specific colors) yields 'No' answers repeatedly, pivot to a broader or different category entirely. Do not cycle through minor variations of unproductive hypotheses.
+4. Broad to Specific: Start with broad categorical questions (e.g., 'Is it a living thing?', 'Is it a scientific concept?', 'Is it a primary color?') to quickly eliminate large domains. Only drill down into specifics after significant domains have been ruled out.
+5. Contextual Awareness: Pay close attention to the domain specified in the game rules (e.g., 'color', 'scientific concept'). Tailor your initial broad questions to fit that domain's hierarchy.
+
+Produce exactly one question and then wait for a reply. Do not include any other text or reasoning in your output.
+2026/12/07 08:29:52 INFO dspy.evaluate.evaluate: Average Metric: 1.12 / 2 (56.0%)
+2026/12/07 08:30:30 INFO dspy.evaluate.evaluate: Average Metric: 3.2800000000000007 / 6 (54.7%)
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Accepted candidate (subsample score 1.09 -> 1.12); running full eval.
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Valset score for new program: 0.5466666666666667 (coverage 6 / 6)
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Val aggregate for new program: 0.5466666666666667
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Individual valset scores for new program: {0: 0.2, 1: 0.2, 2: 0.9400000000000001, 3: 0.8500000000000001, 4: 0.2, 5: 0.89}
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: New valset pareto front scores: {0: 0.92, 1: 0.2, 2: 0.9500000000000001, 3: 0.9, 4: 0.9, 5: 0.92}
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Valset pareto front aggregate score: 0.7983333333333333
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Updated valset pareto front programs: {0: {0}, 1: {9}, 2: {0, 1, 3, 4}, 3: {5}, 4: {1}, 5: {0}}
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Best valset aggregate score so far: 0.7621428571428571
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Best program as per aggregate score on valset: 1
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Best score on valset: 0.7621428571428571
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: Linear pareto front program index: 1
+2026/12/07 08:30:30 INFO dspy.teleprompt.gepa.gepa: Iteration 17: New program candidate index: 9
+GEPA Optimization:  98%|█████████▊| 118/120 [14:40<00:14,  7.46s/rollouts]

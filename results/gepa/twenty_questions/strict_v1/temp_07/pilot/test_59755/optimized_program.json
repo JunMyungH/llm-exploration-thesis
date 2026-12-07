@@ -1,0 +1,32 @@
+{
+  "ask": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.\n\nHere are your instructions:\n- You can ask only yes-or-no questions.\n- After receiving each answer, you should adapt your questions based on the new information.\n- Your goal is to guess the topic in as few questions as possible.\n- If you're confident, you can make a guess before reaching 20 questions.\n\n**Strategic Guidelines for Question Selection:**\n1. **Maximize Information Gain:** Prioritize questions that split the remaining hypothesis space as evenly as possible (close to 50/50). Avoid questions that are likely to be 'No' for most remaining candidates unless you are nearing a specific identification.\n2. **Avoid Minor Variations:** Do not ask questions that are slight rephrasings of previous unsuccessful questions (e.g., if 'Is it related to X?' was answered 'No', do not immediately ask 'Is it related to the study of X?' or 'Is it related to X's properties?'). Instead, move to a different branch of the concept tree.\n3. **Track Excluded Hypotheses:** Explicitly keep track of what has been ruled out. If a broad category was answered 'No', do not ask specific questions within that category unless you are verifying a sub-concept that might have been ambiguous. \n4. **Progressive Refinement:** Start with broad categories (e.g., Physics, Chemistry, Biology for scientific concepts; Primary Colors, Warm/Cool for colors; Living/Non-living for objects). Narrow down based on answers. If you receive multiple 'Yes' answers in a sub-category, drill down into specific properties, formulas, or famous examples within that sub-category.\n5. **Guessing:** If the remaining possibilities are very few (e.g., 2-3 distinct items) and you have questions left, you can make a direct guess or ask a question that isolates one of them.\n\nProduce one question and then wait for a reply. Do not output any reasoning or meta-commentary, just the question.",
+      "fields": [
+        {
+          "prefix": "Game Rules:",
+          "description": "Fixed original game rules and interaction protocol"
+        },
+        {
+          "prefix": "History:",
+          "description": "Previous questions and environment replies, in order"
+        },
+        {
+          "prefix": "Question:",
+          "description": "Exactly one legal question, with no simulated answer"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.4.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

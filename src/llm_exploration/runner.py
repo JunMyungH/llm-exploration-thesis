@@ -9,6 +9,11 @@ from llm_exploration.paprika import (
     Scenario,
 )
 
+from llm_exploration.judging import (
+    evaluate_strict_guess,
+    recover_binary_answer,
+)
+
 
 Message = dict[str, str]
 
@@ -33,9 +38,17 @@ class EpisodeResult:
     env_conversation: list[Message]
     judge_conversation: list[Message] | None
 
-    def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+    strict_turns: list[dict[str, Any]] | None = None
 
+    def to_dict(self) -> dict[str, Any]:
+
+        data = asdict(self)
+
+        # Preserve the original legacy JSON structure.
+        if self.strict_turns is None:
+            data.pop("strict_turns", None)
+
+        return data
 
 class GuessingGameRunner:
     def __init__(
@@ -54,7 +67,8 @@ class GuessingGameRunner:
         judge_top_p: float = 1.0,
         judge_max_tokens: int = 128,
         max_environment_attempts: int = 5,
-        use_judge: bool = True
+        use_judge: bool = True,
+        judging_mode: str = "legacy",
     ) -> None:
         self.agent = agent
         self.environment = environment
@@ -75,11 +89,27 @@ class GuessingGameRunner:
         self.max_environment_attempts = max_environment_attempts
 
         self.use_judge = use_judge
+        self.judging_mode = judging_mode
+
+        if judging_mode not in ("legacy", "strict"):
+
+            raise ValueError(
+                f"Unsupported judging mode: {judging_mode}"
+            )
 
         if use_judge and judge is None:
+
             raise ValueError(
                 "judge must be provided when use_judge=True"
             )
+
+        if judging_mode == "strict":
+
+            if not use_judge or judge is None:
+
+                raise ValueError(
+                    "Strict judging requires an enabled judge"
+                )
 
     @staticmethod
     def _extract_twenty_questions_environment_response(
@@ -213,6 +243,91 @@ class GuessingGameRunner:
 
         return response == "<VALID>", messages
 
+    def _resolve_strict_turn(
+        self,
+        scenario: Scenario,
+        agent_response: str,
+        raw_environment_response: str,
+        extracted_environment_response: str,
+        turn_number: int,
+    ) -> tuple[str, bool, list[Message], dict[str, Any]]:
+
+        strict_valid, judge_messages = evaluate_strict_guess(
+            self.judge,
+            scenario,
+            agent_response,
+        )
+
+        environment_goal = (
+            "goal reached"
+            in extracted_environment_response.lower()
+        )
+
+        recovery_used = False
+        recovery_attempts = []
+
+        delivered_response = extracted_environment_response
+
+        if strict_valid:
+
+            delivered_response = "Goal reached"
+
+        elif environment_goal:
+
+            recovery_used = True
+
+            (
+                delivered_response,
+                recovery_attempts,
+            ) = recover_binary_answer(
+                self.environment,
+                scenario,
+                agent_response,
+            )
+
+        turn_record = {
+            "turn": turn_number,
+
+            "question": agent_response,
+
+            "raw_environment_response": (
+                raw_environment_response
+            ),
+
+            "original_environment_response": (
+                extracted_environment_response
+            ),
+
+            "environment_goal": environment_goal,
+
+            "strict_valid": strict_valid,
+
+            "goal_disagreement": (
+                environment_goal != strict_valid
+            ),
+
+            "environment_no_but_strict_valid": (
+                extracted_environment_response.strip().lower()
+                == "no"
+                and strict_valid
+            ),
+
+            "recovery_used": recovery_used,
+
+            "recovery_attempts": recovery_attempts,
+
+            "delivered_response": delivered_response,
+
+            "strict_judge_conversation": judge_messages,
+        }
+
+        return (
+            delivered_response,
+            strict_valid,
+            judge_messages,
+            turn_record,
+        )
+
     def run(
         self,
         *,
@@ -221,6 +336,16 @@ class GuessingGameRunner:
         split: str,
         scenario_index: int,
     ) -> EpisodeResult:
+
+        strict_mode = self.judging_mode == "strict"
+
+        if strict_mode and game_config.name != "twenty_questions":
+
+            raise ValueError(
+                "Strict judging currently supports "
+                "Twenty Questions only"
+            )
+
         agent_messages: list[Message] = [
             {
                 "role": "user",
@@ -233,17 +358,19 @@ class GuessingGameRunner:
         environment_messages: list[Message] = [
             {
                 "role": "system",
-                "content": (
-                    game_config.environment_prompt(
-                        scenario
-                    )
+                "content": game_config.environment_prompt(
+                    scenario
                 ),
             }
         ]
 
         goal_reached = False
-        judge_label = True
+
+        judge_label = False if strict_mode else True
+
         final_judge_messages = None
+
+        strict_turns = [] if strict_mode else None
 
         turn = 0
 
@@ -251,6 +378,7 @@ class GuessingGameRunner:
             turn < game_config.max_turns
             and not goal_reached
         ):
+
             agent_response = self.agent.generate(
                 agent_messages,
                 temperature=self.agent_temperature,
@@ -268,16 +396,14 @@ class GuessingGameRunner:
             env_input = agent_response
 
             optional_message = (
-                game_config
-                .environment_optional_message(
+                game_config.environment_optional_message(
                     scenario
                 )
             )
 
             if optional_message:
-                env_input += (
-                    "\n" + optional_message
-                )
+
+                env_input += "\n" + optional_message
 
             environment_messages.append(
                 {
@@ -294,6 +420,63 @@ class GuessingGameRunner:
                 environment_messages,
             )
 
+            turn += 1
+
+            # -------------------------------------
+            # Strict judging mode
+            # -------------------------------------
+
+            if strict_mode:
+
+                (
+                    delivered_response,
+                    strict_valid,
+                    judge_messages,
+                    turn_record,
+                ) = self._resolve_strict_turn(
+                    scenario=scenario,
+                    agent_response=agent_response,
+                    raw_environment_response=(
+                        raw_environment_response
+                    ),
+                    extracted_environment_response=(
+                        extracted_environment_response
+                    ),
+                    turn_number=turn,
+                )
+
+                strict_turns.append(turn_record)
+
+                # Keep the effective environment history
+                # consistent with what the agent observes.
+                environment_messages.append(
+                    {
+                        "role": "assistant",
+                        "content": delivered_response,
+                    }
+                )
+
+                agent_messages.append(
+                    {
+                        "role": "user",
+                        "content": delivered_response,
+                    }
+                )
+
+                goal_reached = strict_valid
+
+                judge_label = strict_valid
+
+                final_judge_messages = (
+                    judge_messages or None
+                )
+
+                continue
+
+            # -------------------------------------
+            # Original PAPRIKA-compatible mode
+            # -------------------------------------
+
             environment_messages.append(
                 {
                     "role": "assistant",
@@ -304,13 +487,9 @@ class GuessingGameRunner:
             agent_messages.append(
                 {
                     "role": "user",
-                    "content": (
-                        extracted_environment_response
-                    ),
+                    "content": extracted_environment_response,
                 }
             )
-
-            turn += 1
 
             env_says_goal_reached = (
                 "goal reached"
@@ -318,22 +497,24 @@ class GuessingGameRunner:
             )
 
             if self.use_judge:
+
                 first_judge_label, _ = self._run_judge(
                     game_config,
                     scenario,
                     agent_response,
                 )
+
             else:
+
                 first_judge_label = False
-                
+
             goal_reached = (
                 env_says_goal_reached
                 or first_judge_label
             )
 
-            # PAPRIKA performs an additional judge
-            # verification when the game appears solved.
             if goal_reached:
+
                 if not self.use_judge:
                     break
 
@@ -357,14 +538,21 @@ class GuessingGameRunner:
             game=game_config.name,
             split=split,
             scenario_index=scenario_index,
+
             agent_game_scenario=scenario.agent,
             env_game_scenario=scenario.env,
+
             goal_reached=goal_reached,
             judge_label=judge_label,
             success=success,
+
             num_turns=turn,
             max_turns=game_config.max_turns,
+
             conversation=agent_messages,
             env_conversation=environment_messages,
+
             judge_conversation=final_judge_messages,
+
+            strict_turns=strict_turns,
         )

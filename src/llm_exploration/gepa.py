@@ -22,6 +22,11 @@ from dataclasses import asdict
 
 from llm_exploration.backend import OpenAICompatibleBackend
 
+from llm_exploration.judging import (
+    STRICT_JUDGE_PROMPT,
+    BINARY_RECOVERY_PROMPT,
+)
+
 
 class AskQuestion(dspy.Signature):
     """Choose the next question in a multi-turn guessing game. Produce one question and then wait for a reply."""
@@ -59,7 +64,8 @@ class GepaEpisode(dspy.Module):
         judge,
         use_judge: bool,
         episode_dir: Path,
-        val_indices: list[int]
+        val_indices: list[int],
+        judging_mode: str = "legacy",
     ) -> None:
         super().__init__()
         self.ask = dspy.Predict(AskQuestion)
@@ -76,6 +82,7 @@ class GepaEpisode(dspy.Module):
         self.use_judge = use_judge
         self.episode_dir = episode_dir
         self.val_indices = set(val_indices)
+        self.judging_mode = judging_mode
 
     def forward(self, scenario_index: int) -> dspy.Prediction:
         index = int(scenario_index)
@@ -103,6 +110,7 @@ class GepaEpisode(dspy.Module):
                 environment=environment,
                 judge=judge,
                 use_judge=self.use_judge,
+                judging_mode=self.judging_mode,
             )
 
             result = runner.run(
@@ -152,6 +160,8 @@ class GepaEpisode(dspy.Module):
 
             "metrics": None,
             "feedback": None,
+            "judging_mode": self.judging_mode,
+            "judge_used": self.use_judge,
         }
 
         with record_path.open(
@@ -159,13 +169,59 @@ class GepaEpisode(dspy.Module):
         ) as file:
             json.dump(episode_record, file, indent=2, ensure_ascii=False)
 
+        strict_mode = self.judging_mode == "strict"
+
+        if strict_mode:
+
+            environment_answers = [
+                message["content"]
+                for message in result.conversation[1:]
+                if message["role"] == "user"
+            ]
+
+            environment_goal = any(
+                item["environment_goal"]
+                for item in result.strict_turns
+            )
+
+        else:
+
+            environment_answers = [
+                message["content"]
+                for message in result.env_conversation
+                if message["role"] == "assistant"
+            ]
+
+            environment_goal = result.goal_reached
+
         return dspy.Prediction(
-            questions=[m["content"] for m in result.conversation if m["role"] == "assistant"],
-            environment_answers=[m["content"] for m in result.env_conversation if m["role"] == "assistant"],
-            environment_goal=result.goal_reached,
-            judge_label=result.judge_label if self.use_judge else None,
+            questions=[
+                message["content"]
+                for message in result.conversation
+                if message["role"] == "assistant"
+            ],
+
+            environment_answers=environment_answers,
+
+            environment_goal=environment_goal,
+
+            judge_label=(
+                result.judge_label
+                if self.use_judge
+                else None
+            ),
+
+            strict_success=(
+                result.success
+                if strict_mode
+                else None
+            ),
+
+            judging_mode=self.judging_mode,
+
             num_turns=result.num_turns,
-            episode_record_path=str(record_path)
+
+            episode_record_path=str(record_path),
         )
 
 
@@ -243,10 +299,12 @@ class EpisodeFeedback:
         game: str,
         scenarios: list[Scenario],
         max_turns: int,
+        judging_mode: str = "legacy",
     ) -> None:
         self.game = game
         self.scenarios = scenarios
         self.max_turns = max_turns
+        self.judging_mode = judging_mode
 
     def __call__(
         self,
@@ -307,15 +365,38 @@ class EpisodeFeedback:
         # the hidden target.
         final_question = questions[-1] if questions else ""
 
-        correct_guess = explicitly_guessed(
+        lexical_match = explicitly_guessed(
             self.game,
             target,
             final_question,
         )
 
-        success = bool(
-            pred.environment_goal and correct_guess
-        )
+        if self.judging_mode == "strict":
+
+            strict_success = getattr(
+                pred,
+                "strict_success",
+                None,
+            )
+
+            if not isinstance(strict_success, bool):
+
+                raise RuntimeError(
+                    "Strict reward requires a valid "
+                    "strict success label"
+                )
+
+            correct_guess = strict_success
+
+            success = strict_success
+
+        else:
+
+            correct_guess = lexical_match
+
+            success = bool(
+                pred.environment_goal and correct_guess
+            )
 
         # Detect answer leakage in Guess My City.
         leaked = (
@@ -357,7 +438,13 @@ class EpisodeFeedback:
         # Produce actionable feedback for GEPA reflection.
         feedback_lines = [
             f"Game: {self.game}",
-            f"Goal reached: {bool(pred.environment_goal)}",
+            (
+                f"Environment signalled goal: "
+                f"{bool(pred.environment_goal)}"
+                if self.judging_mode == "strict"
+                else f"Goal reached: {bool(pred.environment_goal)}"
+            ),
+
             f"Correct final guess: {correct_guess}",
             f"Verified success: {success and not leaked}",
             f"Turns: {turns}/{self.max_turns}",
@@ -366,6 +453,14 @@ class EpisodeFeedback:
             f"Environment leakage: {leaked}",
             f"Training reward: {score:.4f}",
         ]
+
+        if self.judging_mode == "strict":
+
+            feedback_lines.append(
+                "Success is determined by the strict judge, "
+                "not by the environment's termination signal "
+                "or lexical target matching."
+            )
 
         if repeated_pairs:
             feedback_lines.append(
@@ -464,7 +559,17 @@ class EpisodeFeedback:
                     for current, original in repeated_pairs
                 ],
 
-                "environment_leakage": bool(leaked)
+                "environment_leakage": bool(leaked),
+
+                "judging_mode": self.judging_mode,
+
+                "lexical_match": bool(lexical_match),
+
+                "strict_success": (
+                    bool(success)
+                    if self.judging_mode == "strict"
+                    else None
+                ),
             }
 
             episode_record["feedback"] = feedback_text
@@ -505,12 +610,27 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--use-judge", action="store_true", help="Use a trustworthy model for judging")
     parser.add_argument("--prompt-mode", choices=("paprika", "extended"), default="paprika")
     parser.add_argument("--agent-temperature", type=float, default=0.0, help="Sampling temperature of the agent during optimization")
+    parser.add_argument("--judging-mode",choices=("legacy", "strict"),default="legacy",help="Game termination and success verification mode")
     return parser.parse_args()
 
 
 def main() -> None:
     load_dotenv()
     args = parse_args()
+    if args.judging_mode == "strict":
+
+        if args.game != "twenty_questions":
+
+            raise ValueError(
+                "Strict mode currently supports "
+                "Twenty Questions only"
+            )
+
+        if not args.use_judge:
+
+            raise ValueError(
+                "Strict mode requires --use-judge"
+            )
     if not 0.0 <= args.agent_temperature <= 2.0:
         raise ValueError(
             "Agent temperature must be between 0.0 and 2.0"
@@ -565,7 +685,8 @@ def main() -> None:
         judge,
         use_judge=args.use_judge,
         episode_dir=output_dir / "episodes",
-        val_indices=val_indices
+        val_indices=val_indices,
+        judging_mode=args.judging_mode,
     )
 
     agent_backend.client.close()
@@ -574,7 +695,7 @@ def main() -> None:
     if judge is not None:
         judge.client.close()
 
-    metric = EpisodeFeedback(args.game, scenarios, config.max_turns)
+    metric = EpisodeFeedback(args.game, scenarios, config.max_turns, judging_mode=args.judging_mode)
     settings = {
         "game": args.game,
         "train_indices": train_indices,
@@ -610,6 +731,36 @@ def main() -> None:
         ),
 
         "prompt_mode": args.prompt_mode,
+
+        "judging_mode": args.judging_mode,
+
+        "reward_mode": args.judging_mode,
+
+        "judge_model": (
+            judge.model
+            if judge is not None
+            else None
+        ),
+
+        "judge_temperature": (
+            0.0 if args.use_judge else None
+        ),
+
+        "judge_max_tokens": (
+            128 if args.use_judge else None
+        ),
+
+        "strict_judge_prompt": (
+            STRICT_JUDGE_PROMPT
+            if args.judging_mode == "strict"
+            else None
+        ),
+
+        "binary_recovery_prompt": (
+            BINARY_RECOVERY_PROMPT
+            if args.judging_mode == "strict"
+            else None
+        ),
     }
     (output_dir / "run_config.json").write_text(json.dumps(settings, indent=2), encoding="utf-8")
 
