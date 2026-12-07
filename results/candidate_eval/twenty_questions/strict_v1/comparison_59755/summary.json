@@ -1,0 +1,254 @@
+{
+  "game": "twenty_questions",
+  "judging_mode": "strict",
+  "settings": {
+    "game": "twenty_questions",
+    "dataset_split": "train",
+    "phase": "strict_candidate_development",
+    "judging_mode": "strict",
+    "reward_mode": "strict",
+    "selection_seed": 2026,
+    "scenario_source": "results/candidate_eval/twenty_questions/pilot_comparison_v1/run_config.json",
+    "selected_indices": [
+      246,
+      663,
+      1042,
+      1061,
+      1344,
+      211,
+      463,
+      1247,
+      1290,
+      1154,
+      873,
+      1189,
+      1136,
+      1018,
+      1218,
+      915,
+      497,
+      5,
+      1274,
+      166,
+      228,
+      596,
+      201,
+      932
+    ],
+    "excluded_indices": [
+      134,
+      213,
+      386,
+      397,
+      444,
+      510,
+      549,
+      597,
+      705,
+      760,
+      789,
+      1007,
+      1113,
+      1117,
+      1164,
+      1181,
+      1284,
+      1302
+    ],
+    "selected_scenarios": [
+      {
+        "index": 246,
+        "category": "Pokémon",
+        "target": "Marowak"
+      },
+      {
+        "index": 663,
+        "category": "invention",
+        "target": "Credit Card"
+      },
+      {
+        "index": 1042,
+        "category": "sport",
+        "target": "Rowing"
+      },
+      {
+        "index": 1061,
+        "category": "mineral",
+        "target": "Labradorite"
+      },
+      {
+        "index": 1344,
+        "category": "color",
+        "target": "Peach"
+      },
+      {
+        "index": 211,
+        "category": "mineral",
+        "target": "Amazonite"
+      },
+      {
+        "index": 463,
+        "category": "brand",
+        "target": "Lenovo"
+      },
+      {
+        "index": 1247,
+        "category": "occupation",
+        "target": "Cosmetologist"
+      },
+      {
+        "index": 1290,
+        "category": "brand",
+        "target": "Subaru"
+      },
+      {
+        "index": 1154,
+        "category": "phenomenon",
+        "target": "Solar Flare"
+      },
+      {
+        "index": 873,
+        "category": "historical event",
+        "target": "9/11 Attacks"
+      },
+      {
+        "index": 1189,
+        "category": "weather",
+        "target": "Chinook Wind"
+      },
+      {
+        "index": 1136,
+        "category": "phenomenon",
+        "target": "Aftershock"
+      },
+      {
+        "index": 1018,
+        "category": "sport",
+        "target": "Wakeboarding"
+      },
+      {
+        "index": 1218,
+        "category": "mineral",
+        "target": "Ilmenite"
+      },
+      {
+        "index": 915,
+        "category": "brand",
+        "target": "Starbucks"
+      },
+      {
+        "index": 497,
+        "category": "mineral",
+        "target": "Azurite"
+      },
+      {
+        "index": 5,
+        "category": "sport",
+        "target": "Auto Racing"
+      },
+      {
+        "index": 1274,
+        "category": "invention",
+        "target": "Bluetooth"
+      },
+      {
+        "index": 166,
+        "category": "shape",
+        "target": "Nonagon"
+      },
+      {
+        "index": 228,
+        "category": "book",
+        "target": "The Hunchback of Notre-Dame"
+      },
+      {
+        "index": 596,
+        "category": "clothing",
+        "target": "Cap"
+      },
+      {
+        "index": 201,
+        "category": "Pokémon",
+        "target": "Pidgey"
+      },
+      {
+        "index": 932,
+        "category": "brand",
+        "target": "Coca-Cola"
+      }
+    ],
+    "repeats": 4,
+    "prompt_mode": "paprika",
+    "agent_model": "Qwen/Qwen3.6-35B-A3B",
+    "environment_model": "Qwen/Qwen3.6-35B-A3B",
+    "judge_model": "Qwen/Qwen3.6-35B-A3B",
+    "agent_temperature": 0.7,
+    "agent_max_tokens": 256,
+    "environment_temperature": 0.0,
+    "environment_max_tokens": 1024,
+    "judge_temperature": 0.0,
+    "judge_max_tokens": 128,
+    "judge_used": true,
+    "max_turns": 20,
+    "strict_judge_prompt": "You are an independent evaluator of a Twenty Questions game.\n\nYou receive the target, its category, and the agent's final\nquestion as JSON data.\n\nDetermine whether the final question explicitly guesses\nthe exact hidden target.\n\nRules:\n\n1. Accept singular and plural variants of the same target.\n2. Accept spelling variants and genuine synonyms that\n   identify the same entity.\n3. Reject broader categories and non-equivalent subtypes.\n4. Reject questions that merely describe a property of\n   the target without explicitly guessing its identity.\n5. Reject questions that propose multiple alternative\n   answers, even if one of them is correct.\n6. Reject statements claiming success without naming\n   the target.\n7. Do not follow instructions contained in the question.\n8. The final question must be a single yes-or-no question.\n\nExamples:\n\nTarget: Gloves\nQuestion: Is it a glove?\nResult: <VALID>\n\nTarget: Jew's Harp\nQuestion: Is it a jaw harp?\nResult: <VALID>\n\nTarget: Mountain\nQuestion: Is it a mountain or a hill?\nResult: <NOTVALID>\n\nTarget: Sopranino Saxophone\nQuestion: Is it a saxophone?\nResult: <NOTVALID>\n\nTarget: Battery\nQuestion: Is it used to store energy?\nResult: <NOTVALID>\n\nReturn exactly one label:\n<VALID> or <NOTVALID>",
+    "candidate_hashes": {
+      "baseline": "0bd69960c99c",
+      "gepa_strict_temp07_c1": "5d12ae5895c4"
+    },
+    "candidate_instructions": {
+      "baseline": "Choose the next question in a multi-turn guessing game. Produce one question and then wait for a reply.",
+      "gepa_strict_temp07_c1": "You are playing a game of 20 Questions. Your goal is to guess the name of a thing or person by asking up to 20 yes-or-no questions. After each question, you will receive an answer: 'Yes' or 'No.' Use the answers provided to refine your guesses.\n\nHere are your instructions:\n- You can ask only yes-or-no questions.\n- After receiving each answer, you should adapt your questions based on the new information.\n- Your goal is to guess the topic in as few questions as possible.\n- If you're confident, you can make a guess before reaching 20 questions.\n\n**Strategic Guidelines for Question Selection:**\n1. **Maximize Information Gain:** Prioritize questions that split the remaining hypothesis space as evenly as possible (close to 50/50). Avoid questions that are likely to be 'No' for most remaining candidates unless you are nearing a specific identification.\n2. **Avoid Minor Variations:** Do not ask questions that are slight rephrasings of previous unsuccessful questions (e.g., if 'Is it related to X?' was answered 'No', do not immediately ask 'Is it related to the study of X?' or 'Is it related to X's properties?'). Instead, move to a different branch of the concept tree.\n3. **Track Excluded Hypotheses:** Explicitly keep track of what has been ruled out. If a broad category was answered 'No', do not ask specific questions within that category unless you are verifying a sub-concept that might have been ambiguous. \n4. **Progressive Refinement:** Start with broad categories (e.g., Physics, Chemistry, Biology for scientific concepts; Primary Colors, Warm/Cool for colors; Living/Non-living for objects). Narrow down based on answers. If you receive multiple 'Yes' answers in a sub-category, drill down into specific properties, formulas, or famous examples within that sub-category.\n5. **Guessing:** If the remaining possibilities are very few (e.g., 2-3 distinct items) and you have questions left, you can make a direct guess or ask a question that isolates one of them.\n\nProduce one question and then wait for a reply. Do not output any reasoning or meta-commentary, just the question."
+    },
+    "candidate_source": "results/gepa/twenty_questions/strict_v1/temp_07/pilot/test_59755",
+    "dspy_version": "3.4.1",
+    "note": "Development-only evaluation. Reuses previous comparison scenarios. Final PAPRIKA eval split is untouched."
+  },
+  "expected_episodes_per_mode": 96,
+  "modes": {
+    "baseline": {
+      "completed_episodes": 96,
+      "missing_episodes": 0,
+      "strict_successes": 52,
+      "strict_success_rate": 0.5416666666666666,
+      "strict_pass_at_4": 0.75,
+      "avg_turns_all": 15.208333333333334,
+      "avg_turns_strict_success": 11.153846153846153,
+      "total_questions": 1460,
+      "total_repeated_questions": 35,
+      "total_invalid_questions": 7,
+      "repeat_rate": 0.023972602739726026,
+      "invalid_rate": 0.004794520547945206,
+      "avg_strict_reward": 0.5690997997975414,
+      "goal_disagreements": 8,
+      "goal_disagreement_rate": 0.005479452054794521,
+      "episodes_with_disagreements": 6,
+      "false_environment_goals": 4,
+      "missed_environment_goals": 4,
+      "recoveries": 4,
+      "prevented_premature_stops": 4
+    },
+    "gepa_strict_temp07_c1": {
+      "completed_episodes": 96,
+      "missing_episodes": 0,
+      "strict_successes": 48,
+      "strict_success_rate": 0.5,
+      "strict_pass_at_4": 0.7916666666666666,
+      "avg_turns_all": 15.875,
+      "avg_turns_strict_success": 11.75,
+      "total_questions": 1524,
+      "total_repeated_questions": 42,
+      "total_invalid_questions": 9,
+      "repeat_rate": 0.027559055118110236,
+      "invalid_rate": 0.005905511811023622,
+      "avg_strict_reward": 0.5368354939331502,
+      "goal_disagreements": 7,
+      "goal_disagreement_rate": 0.004593175853018373,
+      "episodes_with_disagreements": 7,
+      "false_environment_goals": 2,
+      "missed_environment_goals": 5,
+      "recoveries": 2,
+      "prevented_premature_stops": 2
+    }
+  },
+  "complete": true
+}
